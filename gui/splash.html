@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SIMPATH 5</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #060f0f;
+      color: #c8f0f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+
+    /* Large version badge */
+    .v-badge {
+      font-size: 5.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #00bcd4;
+      text-shadow: 0 0 40px rgba(0,188,212,0.5), 0 0 80px rgba(0,188,212,0.2);
+      margin-bottom: 2px;
+    }
+
+    .wordmark {
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: #7cc8cc;
+      margin-bottom: 4px;
+    }
+
+    .phase-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1a4f50;
+      background: #0a2424;
+      border: 1px solid #1a4f50;
+      border-radius: 12px;
+      padding: 3px 14px;
+      margin-bottom: 44px;
+    }
+
+    /* Animated path dots */
+    .path-grid {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 36px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      background: #0a2424;
+      animation: trace 2s ease-in-out infinite;
+    }
+    /* Stagger to simulate a path moving left to right */
+    .dot:nth-child(1)  { animation-delay: 0.00s; }
+    .dot:nth-child(2)  { animation-delay: 0.12s; }
+    .dot:nth-child(3)  { animation-delay: 0.24s; }
+    .dot:nth-child(4)  { animation-delay: 0.36s; }
+    .dot:nth-child(5)  { animation-delay: 0.48s; }
+    .dot:nth-child(6)  { animation-delay: 0.60s; }
+    .dot:nth-child(7)  { animation-delay: 0.72s; }
+    .dot:nth-child(8)  { animation-delay: 0.84s; }
+    .dot:nth-child(9)  { animation-delay: 0.96s; }
+    .dot:nth-child(10) { animation-delay: 1.08s; }
+    .dot:nth-child(11) { animation-delay: 1.20s; }
+    .dot:nth-child(12) { animation-delay: 1.32s; }
+
+    @keyframes trace {
+      0%, 100% { background: #0a2424; }
+      40%, 60%  { background: #00bcd4;
+                  box-shadow: 0 0 8px rgba(0,188,212,0.8); }
+    }
+
+    .status {
+      font-size: 0.75rem;
+      color: #1a4f50;
+      letter-spacing: 0.05em;
+      min-height: 1.2em;
+      transition: color 0.3s;
+    }
+    .status.ok  { color: #00c853; }
+    .status.err { color: #ff5252; }
+
+    .footer {
+      position: absolute;
+      bottom: 16px;
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .copyright { font-size: 0.65rem; color: #0f2f2f; }
+    .ver       { font-size: 0.65rem; color: #0f2f2f; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="v-badge">5</div>
+  <div class="wordmark">S I M P A T H</div>
+  <div class="phase-badge">Phase 4 — Data &amp; ML</div>
+
+  <div class="path-grid">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <div class="status" id="status">Starting…</div>
+
+  <div class="footer">
+    <span class="copyright">© 2025 Amir Ali Mokhtarzadeh</span>
+    <span class="ver" id="ver">v5.0.0</span>
+  </div>
+
+  <script>
+    window.addEventListener('message', e => {
+      const el = document.getElementById('status')
+      if (!el) return
+      el.textContent  = e.data.text || ''
+      el.className    = 'status ' + (e.data.cls || '')
+    })
+  </script>
+</body>
+</html>
