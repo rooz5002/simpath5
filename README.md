@@ -1,4 +1,4 @@
-# SIMPATH 4
+# SIMPATH 5
 
 **Path Planning Simulation Platform** — a desktop application for visualising and benchmarking path-planning algorithms on 2D grids and 3D voxel maps.
 
